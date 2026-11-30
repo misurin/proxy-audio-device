@@ -1,9 +1,11 @@
 #import "AppDelegate.h"
 #import "SettingsViewController.h"
+#import "PADMenuBarAgent.h"
 
-@interface AppDelegate () <NSPopoverDelegate>
+@interface AppDelegate () <NSPopoverDelegate, PADMenuBarShell>
 @property(nonatomic, strong) NSStatusItem *statusItem;
 @property(nonatomic, strong) NSPopover *popover;
+@property(nonatomic, strong) PADMenuBarAgent *agent;
 @end
 
 @implementation AppDelegate
@@ -11,21 +13,28 @@
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
 #pragma unused(notification)
     self.statusItem = [[NSStatusBar systemStatusBar] statusItemWithLength:NSVariableStatusItemLength];
-    NSButton *button = [self.statusItem button];
+    NSStatusBarButton *button = [self.statusItem button];
     button.image = [self statusIcon];
     button.image.template = YES;
     button.accessibilityLabel = NSLocalizedString(@"Proxy Audio Device Settings", nil);
     button.target = self;
-    button.action = @selector(togglePopover:);
+    button.action = @selector(statusItemClicked:);
+    // The same button reports both buttons, so the agent can decide between the popover and
+    // the context menu from the current event instead of monitoring global mouse clicks.
+    [button sendActionOn:NSEventMaskLeftMouseUp | NSEventMaskRightMouseUp];
 
     self.popover = [[NSPopover alloc] init];
     self.popover.contentViewController = [[SettingsViewController alloc] init];
     self.popover.behavior = NSPopoverBehaviorTransient;
     self.popover.delegate = self;
+    self.agent = [[PADMenuBarAgent alloc] initWithShell:self];
 
     // Load the controller at launch so Configurator re-registration is active even before the
     // popover is opened for the first time.
     (void)self.popover.contentViewController.view;
+
+    // An agent has no window to reopen, so a cold launch from Finder or Spotlight is a reopen too.
+    [self.agent applicationReopened];
 }
 
 - (NSImage *)statusIcon {
@@ -55,16 +64,61 @@
     }];
 }
 
-- (void)togglePopover:(id)sender {
+- (void)statusItemClicked:(id)sender {
 #pragma unused(sender)
-    if (self.popover.isShown) {
-        [self.popover close];
-        return;
+    if (NSApp.currentEvent.type == NSEventTypeRightMouseUp) {
+        [self.agent statusItemRightClicked];
+    } else {
+        [self.agent statusItemClicked];
     }
+}
+
+- (BOOL)applicationShouldHandleReopen:(NSApplication *)sender hasVisibleWindows:(BOOL)flag {
+#pragma unused(sender, flag)
+    [self.agent applicationReopened];
+    return YES;
+}
+
+#pragma mark - PADMenuBarShell
+
+- (BOOL)popoverShown {
+    return self.popover.isShown;
+}
+
+- (void)activateAndShowPopover {
     [NSApp activateIgnoringOtherApps:YES];
     [self.popover showRelativeToRect:NSZeroRect
-                              ofView:[self.statusItem button]
-                       preferredEdge:NSMinYEdge];
+                          ofView:[self.statusItem button]
+                   preferredEdge:NSMinYEdge];
+}
+
+- (void)hidePopover {
+    [self.popover close];
+}
+
+- (void)showContextMenu {
+    NSMenu *menu = [[NSMenu alloc] init];
+
+    NSMenuItem *settings = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Settings", nil)
+                                                     action:@selector(settingsSelected)
+                                              keyEquivalent:@""];
+    settings.target = self.agent;
+    [menu addItem:settings];
+
+    NSMenuItem *quit = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Quit", nil)
+                                                 action:@selector(quitSelected)
+                                          keyEquivalent:@""];
+    quit.target = self.agent;
+    [menu addItem:quit];
+
+    NSButton *button = [self.statusItem button];
+    [menu popUpMenuPositioningItem:nil
+                        atLocation:NSMakePoint(NSMidX(button.bounds), NSMinY(button.bounds))
+                            inView:button];
+}
+
+- (void)terminate {
+    [NSApp terminate:nil];
 }
 
 @end

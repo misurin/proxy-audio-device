@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BB000000000000000000000B /* PADMenuBarAgent.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* PADMenuBarAgent.m */; };
+		BB0000000000000000000003 /* PADMenuBarAgent.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* PADMenuBarAgent.m */; };
+		BB0000000000000000000008 /* FakeMenuBarShell.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* FakeMenuBarShell.m */; };
+		BB0000000000000000000009 /* PADMenuBarAgentTests.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000006 /* PADMenuBarAgentTests.m */; };
+		BB000000000000000000000A /* PADBundleConfigurationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000007 /* PADBundleConfigurationTests.m */; };
 		AA0000000000000000000011 /* PADDeviceGateway.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* PADDeviceGateway.m */; };
 		AA0000000000000000000015 /* CoreAudioDeviceGateway.mm in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000014 /* CoreAudioDeviceGateway.mm */; };
 		AA0000000000000000000018 /* PADSettingsController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* PADSettingsController.m */; };
@@ -52,6 +57,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		BB0000000000000000000001 /* PADMenuBarAgent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PADMenuBarAgent.h; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* PADMenuBarAgent.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADMenuBarAgent.m; sourceTree = "<group>"; };
+		BB0000000000000000000004 /* FakeMenuBarShell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FakeMenuBarShell.h; sourceTree = "<group>"; };
+		BB0000000000000000000005 /* FakeMenuBarShell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FakeMenuBarShell.m; sourceTree = "<group>"; };
+		BB0000000000000000000006 /* PADMenuBarAgentTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADMenuBarAgentTests.m; sourceTree = "<group>"; };
+		BB0000000000000000000007 /* PADBundleConfigurationTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADBundleConfigurationTests.m; sourceTree = "<group>"; };
 		AA0000000000000000000010 /* PADDeviceGateway.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADDeviceGateway.m; sourceTree = "<group>"; };
 		AA0000000000000000000012 /* PADDeviceGateway.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PADDeviceGateway.h; sourceTree = "<group>"; };
 		AA0000000000000000000013 /* CoreAudioDeviceGateway.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CoreAudioDeviceGateway.h; sourceTree = "<group>"; };
@@ -220,6 +231,8 @@
 			children = (
 				77CAB56A221534640092B2B0 /* AppDelegate.h */,
 				77CAB56B221534640092B2B0 /* AppDelegate.m */,
+				BB0000000000000000000001 /* PADMenuBarAgent.h */,
+				BB0000000000000000000002 /* PADMenuBarAgent.m */,
 				AA0000000000000000000012 /* PADDeviceGateway.h */,
 				AA0000000000000000000010 /* PADDeviceGateway.m */,
 				AA0000000000000000000013 /* CoreAudioDeviceGateway.h */,
@@ -254,6 +267,10 @@
 				AA0000000000000000000005 /* FakeDeviceGateway.h */,
 				AA0000000000000000000004 /* FakeDeviceGateway.m */,
 				AA0000000000000000000006 /* PADSettingsControllerTests.m */,
+				BB0000000000000000000004 /* FakeMenuBarShell.h */,
+				BB0000000000000000000005 /* FakeMenuBarShell.m */,
+				BB0000000000000000000006 /* PADMenuBarAgentTests.m */,
+				BB0000000000000000000007 /* PADBundleConfigurationTests.m */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -406,6 +423,7 @@
 				AA0000000000000000000015 /* CoreAudioDeviceGateway.mm in Sources */,
 				AA0000000000000000000018 /* PADSettingsController.m in Sources */,
 				AA000000000000000000001B /* SettingsViewController.m in Sources */,
+				BB0000000000000000000003 /* PADMenuBarAgent.m in Sources */,
 				77CAB574221534650092B2B0 /* main.m in Sources */,
 				77CAB57E22153CA40092B2B0 /* AudioDevice.cpp in Sources */,
 				77CAB56C221534640092B2B0 /* AppDelegate.m in Sources */,
@@ -420,6 +438,10 @@
 				AA0000000000000000000009 /* PADSettingsControllerTests.m in Sources */,
 				AA000000000000000000001C /* PADDeviceGateway.m in Sources */,
 				AA000000000000000000001D /* PADSettingsController.m in Sources */,
+				BB000000000000000000000B /* PADMenuBarAgent.m in Sources */,
+				BB0000000000000000000008 /* FakeMenuBarShell.m in Sources */,
+				BB0000000000000000000009 /* PADMenuBarAgentTests.m in Sources */,
+				BB000000000000000000000A /* PADBundleConfigurationTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
