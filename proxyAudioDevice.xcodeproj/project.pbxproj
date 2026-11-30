@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA0000000000000000000011 /* PADDeviceGateway.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* PADDeviceGateway.m */; };
+		AA0000000000000000000015 /* CoreAudioDeviceGateway.mm in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000014 /* CoreAudioDeviceGateway.mm */; };
+		AA0000000000000000000018 /* PADSettingsController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* PADSettingsController.m */; };
+		AA000000000000000000001B /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001A /* SettingsViewController.m */; };
+		AA0000000000000000000008 /* FakeDeviceGateway.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000004 /* FakeDeviceGateway.m */; };
+		AA0000000000000000000009 /* PADSettingsControllerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* PADSettingsControllerTests.m */; };
+		AA000000000000000000001C /* PADDeviceGateway.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* PADDeviceGateway.m */; };
+		AA000000000000000000001D /* PADSettingsController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* PADSettingsController.m */; };
+		AA000000000000000000000A /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* XCTest.framework */; };
 		2D46CA7B17D6ADCA00049D4A /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 2D46CA7817D6AD8A00049D4A /* Localizable.strings */; };
 		2D46CA7D17D6AF4200049D4A /* DeviceIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 2D46CA7C17D6AF4200049D4A /* DeviceIcon.icns */; };
 		2D616EF415B8C82500D598BD /* ProxyAudioDevice.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D616EF215B8C82500D598BD /* ProxyAudioDevice.cpp */; };
@@ -25,7 +34,6 @@
 		77CAB56E221534650092B2B0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 77CAB56D221534650092B2B0 /* Assets.xcassets */; };
 		77CAB571221534650092B2B0 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 77CAB56F221534650092B2B0 /* MainMenu.xib */; };
 		77CAB574221534650092B2B0 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 77CAB573221534650092B2B0 /* main.m */; };
-		77CAB57C22153A2D0092B2B0 /* WindowDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 77CAB57B22153A2D0092B2B0 /* WindowDelegate.mm */; };
 		77CAB57E22153CA40092B2B0 /* AudioDevice.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 776E4F522208101300AE0417 /* AudioDevice.cpp */; };
 		77CAB57F221540580092B2B0 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D7477EC157823CF00412279 /* CoreAudio.framework */; };
 		77CAB5812215405C0092B2B0 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 77CAB5802215405C0092B2B0 /* Cocoa.framework */; };
@@ -44,6 +52,19 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		AA0000000000000000000010 /* PADDeviceGateway.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADDeviceGateway.m; sourceTree = "<group>"; };
+		AA0000000000000000000012 /* PADDeviceGateway.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PADDeviceGateway.h; sourceTree = "<group>"; };
+		AA0000000000000000000013 /* CoreAudioDeviceGateway.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CoreAudioDeviceGateway.h; sourceTree = "<group>"; };
+		AA0000000000000000000014 /* CoreAudioDeviceGateway.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = CoreAudioDeviceGateway.mm; sourceTree = "<group>"; };
+		AA0000000000000000000016 /* PADSettingsController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PADSettingsController.h; sourceTree = "<group>"; };
+		AA0000000000000000000017 /* PADSettingsController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADSettingsController.m; sourceTree = "<group>"; };
+		AA0000000000000000000019 /* SettingsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SettingsViewController.h; sourceTree = "<group>"; };
+		AA000000000000000000001A /* SettingsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* Proxy Audio Device Settings Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Proxy Audio Device Settings Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000004 /* FakeDeviceGateway.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FakeDeviceGateway.m; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* FakeDeviceGateway.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FakeDeviceGateway.h; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* PADSettingsControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADSettingsControllerTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000007 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
 		2D46CA7917D6AD8A00049D4A /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/Localizable.strings; sourceTree = "<group>"; };
 		2D46CA7C17D6AF4200049D4A /* DeviceIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = DeviceIcon.icns; sourceTree = "<group>"; };
 		2D616EF115B8C82500D598BD /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -82,14 +103,13 @@
 		77CAB572221534650092B2B0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		77CAB573221534650092B2B0 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		77CAB575221534650092B2B0 /* Proxy_Audio_Device_Settings.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Proxy_Audio_Device_Settings.entitlements; sourceTree = "<group>"; };
-		77CAB57A22153A2D0092B2B0 /* WindowDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WindowDelegate.h; sourceTree = "<group>"; };
-		77CAB57B22153A2D0092B2B0 /* WindowDelegate.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = WindowDelegate.mm; sourceTree = "<group>"; };
 		77CAB5802215405C0092B2B0 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		77CE24EE2375EF7B004556AD /* utilities.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = utilities.cpp; sourceTree = "<group>"; };
 		77CE24EF2375EF7B004556AD /* utilities.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = utilities.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+
 		2D7477A61578168D00412279 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -108,6 +128,14 @@
 			files = (
 				77CAB5812215405C0092B2B0 /* Cocoa.framework in Frameworks */,
 				77CAB57F221540580092B2B0 /* CoreAudio.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000000A /* XCTest.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -139,6 +167,7 @@
 				77CAB57D22153C9A0092B2B0 /* shared */,
 				2D616EF015B8C82500D598BD /* proxyAudioDevice */,
 				77CAB569221534640092B2B0 /* ProxyAudioDeviceSettings */,
+				AA0000000000000000000003 /* Proxy Audio Device Settings Tests */,
 				2D7477AB1578168D00412279 /* Frameworks */,
 				2D7477AA1578168D00412279 /* Products */,
 			);
@@ -149,6 +178,7 @@
 			children = (
 				2D7477A91578168D00412279 /* ProxyAudioDevice.driver */,
 				77CAB568221534640092B2B0 /* Proxy Audio Device Settings.app */,
+				AA0000000000000000000002 /* Proxy Audio Device Settings Tests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -164,6 +194,7 @@
 				2D7477AC1578168D00412279 /* CoreFoundation.framework */,
 				2DD7AA9915EC572000C67AE1 /* IOKit.framework */,
 				2DED183A15C357180091BE97 /* Kernel.framework */,
+				AA0000000000000000000007 /* XCTest.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -189,8 +220,14 @@
 			children = (
 				77CAB56A221534640092B2B0 /* AppDelegate.h */,
 				77CAB56B221534640092B2B0 /* AppDelegate.m */,
-				77CAB57A22153A2D0092B2B0 /* WindowDelegate.h */,
-				77CAB57B22153A2D0092B2B0 /* WindowDelegate.mm */,
+				AA0000000000000000000012 /* PADDeviceGateway.h */,
+				AA0000000000000000000010 /* PADDeviceGateway.m */,
+				AA0000000000000000000013 /* CoreAudioDeviceGateway.h */,
+				AA0000000000000000000014 /* CoreAudioDeviceGateway.mm */,
+				AA0000000000000000000016 /* PADSettingsController.h */,
+				AA0000000000000000000017 /* PADSettingsController.m */,
+				AA0000000000000000000019 /* SettingsViewController.h */,
+				AA000000000000000000001A /* SettingsViewController.m */,
 				77CAB56F221534650092B2B0 /* MainMenu.xib */,
 				7708C82B2215508E00D4B814 /* Localizable.strings */,
 				77CAB56D221534650092B2B0 /* Assets.xcassets */,
@@ -209,6 +246,16 @@
 				7799CEA3220EA68200A3DB04 /* CFTypeHelpers.h */,
 			);
 			path = shared;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000003 /* Proxy Audio Device Settings Tests */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000005 /* FakeDeviceGateway.h */,
+				AA0000000000000000000004 /* FakeDeviceGateway.m */,
+				AA0000000000000000000006 /* PADSettingsControllerTests.m */,
+			);
+			path = Tests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -248,6 +295,22 @@
 			productName = "Proxy Audio Device Settings";
 			productReference = 77CAB568221534640092B2B0 /* Proxy Audio Device Settings.app */;
 			productType = "com.apple.product-type.application";
+		};
+		AA0000000000000000000001 /* Proxy Audio Device Settings Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000000D /* Build configuration list for PBXNativeTarget "Proxy Audio Device Settings Tests" */;
+			buildPhases = (
+				AA000000000000000000000B /* Sources */,
+				AA000000000000000000000C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Proxy Audio Device Settings Tests";
+			productName = "Proxy Audio Device Settings Tests";
+			productReference = AA0000000000000000000002 /* Proxy Audio Device Settings Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -292,6 +355,7 @@
 			targets = (
 				2D7477A81578168D00412279 /* ProxyAudioDevice */,
 				77CAB567221534640092B2B0 /* Proxy Audio Device Settings */,
+				AA0000000000000000000001 /* Proxy Audio Device Settings Tests */,
 			);
 		};
 /* End PBXProject section */
@@ -338,10 +402,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				77CAB57C22153A2D0092B2B0 /* WindowDelegate.mm in Sources */,
+				AA0000000000000000000011 /* PADDeviceGateway.m in Sources */,
+				AA0000000000000000000015 /* CoreAudioDeviceGateway.mm in Sources */,
+				AA0000000000000000000018 /* PADSettingsController.m in Sources */,
+				AA000000000000000000001B /* SettingsViewController.m in Sources */,
 				77CAB574221534650092B2B0 /* main.m in Sources */,
 				77CAB57E22153CA40092B2B0 /* AudioDevice.cpp in Sources */,
 				77CAB56C221534640092B2B0 /* AppDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000008 /* FakeDeviceGateway.m in Sources */,
+				AA0000000000000000000009 /* PADSettingsControllerTests.m in Sources */,
+				AA000000000000000000001C /* PADDeviceGateway.m in Sources */,
+				AA000000000000000000001D /* PADSettingsController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -753,6 +831,38 @@
 			};
 			name = "Debug-Opt";
 		};
+		AA000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ProxyAudioDeviceSettings";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				PRODUCT_BUNDLE_IDENTIFIER = "net.briankendall.Proxy-Audio-Device-Settings-Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		AA000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ProxyAudioDeviceSettings";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				PRODUCT_BUNDLE_IDENTIFIER = "net.briankendall.Proxy-Audio-Device-Settings-Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -785,6 +895,15 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		AA000000000000000000000D /* Build configuration list for PBXNativeTarget "Proxy Audio Device Settings Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000000E /* Debug */,
+				AA000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
