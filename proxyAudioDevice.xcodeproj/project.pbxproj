@@ -7,6 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D0000000000000000000007 /* PADLaunchAtLogin.m in Sources */ = {isa = PBXBuildFile; fileRef = D0000000000000000000002 /* PADLaunchAtLogin.m */; };
+		D0000000000000000000008 /* PADLaunchAgentLoginItem.m in Sources */ = {isa = PBXBuildFile; fileRef = D0000000000000000000004 /* PADLaunchAgentLoginItem.m */; };
+		D0000000000000000000009 /* PADAppServiceLoginItem.m in Sources */ = {isa = PBXBuildFile; fileRef = D0000000000000000000006 /* PADAppServiceLoginItem.m */; };
+		D000000000000000000000E /* FakeLaunchAtLoginMechanism.m in Sources */ = {isa = PBXBuildFile; fileRef = D000000000000000000000B /* FakeLaunchAtLoginMechanism.m */; };
+		D000000000000000000000F /* PADLaunchAtLoginTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D000000000000000000000C /* PADLaunchAtLoginTests.m */; };
+		D0000000000000000000010 /* PADLaunchAgentLoginItemTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D000000000000000000000D /* PADLaunchAgentLoginItemTests.m */; };
+		D0000000000000000000011 /* PADLaunchAtLogin.m in Sources */ = {isa = PBXBuildFile; fileRef = D0000000000000000000002 /* PADLaunchAtLogin.m */; };
+		D0000000000000000000012 /* PADLaunchAgentLoginItem.m in Sources */ = {isa = PBXBuildFile; fileRef = D0000000000000000000004 /* PADLaunchAgentLoginItem.m */; };
+		D0000000000000000000013 /* PADAppServiceLoginItem.m in Sources */ = {isa = PBXBuildFile; fileRef = D0000000000000000000006 /* PADAppServiceLoginItem.m */; };
+		D0000000000000000000015 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0000000000000000000014 /* ServiceManagement.framework */; };
+		D0000000000000000000016 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0000000000000000000014 /* ServiceManagement.framework */; };
 		BB000000000000000000000B /* PADMenuBarAgent.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* PADMenuBarAgent.m */; };
 		BB0000000000000000000003 /* PADMenuBarAgent.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* PADMenuBarAgent.m */; };
 		BB0000000000000000000008 /* FakeMenuBarShell.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* FakeMenuBarShell.m */; };
@@ -57,6 +68,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		D0000000000000000000001 /* PADLaunchAtLogin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PADLaunchAtLogin.h; sourceTree = "<group>"; };
+		D0000000000000000000002 /* PADLaunchAtLogin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADLaunchAtLogin.m; sourceTree = "<group>"; };
+		D0000000000000000000003 /* PADLaunchAgentLoginItem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PADLaunchAgentLoginItem.h; sourceTree = "<group>"; };
+		D0000000000000000000004 /* PADLaunchAgentLoginItem.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADLaunchAgentLoginItem.m; sourceTree = "<group>"; };
+		D0000000000000000000005 /* PADAppServiceLoginItem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PADAppServiceLoginItem.h; sourceTree = "<group>"; };
+		D0000000000000000000006 /* PADAppServiceLoginItem.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADAppServiceLoginItem.m; sourceTree = "<group>"; };
+		D000000000000000000000A /* FakeLaunchAtLoginMechanism.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FakeLaunchAtLoginMechanism.h; sourceTree = "<group>"; };
+		D000000000000000000000B /* FakeLaunchAtLoginMechanism.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FakeLaunchAtLoginMechanism.m; sourceTree = "<group>"; };
+		D000000000000000000000C /* PADLaunchAtLoginTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADLaunchAtLoginTests.m; sourceTree = "<group>"; };
+		D000000000000000000000D /* PADLaunchAgentLoginItemTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADLaunchAgentLoginItemTests.m; sourceTree = "<group>"; };
+		D0000000000000000000014 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
 		BB0000000000000000000001 /* PADMenuBarAgent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PADMenuBarAgent.h; sourceTree = "<group>"; };
 		BB0000000000000000000002 /* PADMenuBarAgent.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PADMenuBarAgent.m; sourceTree = "<group>"; };
 		BB0000000000000000000004 /* FakeMenuBarShell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FakeMenuBarShell.h; sourceTree = "<group>"; };
@@ -138,6 +160,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				77CAB5812215405C0092B2B0 /* Cocoa.framework in Frameworks */,
+				D0000000000000000000015 /* ServiceManagement.framework in Frameworks */,
 				77CAB57F221540580092B2B0 /* CoreAudio.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -147,6 +170,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA000000000000000000000A /* XCTest.framework in Frameworks */,
+				D0000000000000000000016 /* ServiceManagement.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -206,6 +230,7 @@
 				2DD7AA9915EC572000C67AE1 /* IOKit.framework */,
 				2DED183A15C357180091BE97 /* Kernel.framework */,
 				AA0000000000000000000007 /* XCTest.framework */,
+				D0000000000000000000014 /* ServiceManagement.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -233,6 +258,12 @@
 				77CAB56B221534640092B2B0 /* AppDelegate.m */,
 				BB0000000000000000000001 /* PADMenuBarAgent.h */,
 				BB0000000000000000000002 /* PADMenuBarAgent.m */,
+				D0000000000000000000001 /* PADLaunchAtLogin.h */,
+				D0000000000000000000002 /* PADLaunchAtLogin.m */,
+				D0000000000000000000003 /* PADLaunchAgentLoginItem.h */,
+				D0000000000000000000004 /* PADLaunchAgentLoginItem.m */,
+				D0000000000000000000005 /* PADAppServiceLoginItem.h */,
+				D0000000000000000000006 /* PADAppServiceLoginItem.m */,
 				AA0000000000000000000012 /* PADDeviceGateway.h */,
 				AA0000000000000000000010 /* PADDeviceGateway.m */,
 				AA0000000000000000000013 /* CoreAudioDeviceGateway.h */,
@@ -271,6 +302,10 @@
 				BB0000000000000000000005 /* FakeMenuBarShell.m */,
 				BB0000000000000000000006 /* PADMenuBarAgentTests.m */,
 				BB0000000000000000000007 /* PADBundleConfigurationTests.m */,
+				D000000000000000000000A /* FakeLaunchAtLoginMechanism.h */,
+				D000000000000000000000B /* FakeLaunchAtLoginMechanism.m */,
+				D000000000000000000000C /* PADLaunchAtLoginTests.m */,
+				D000000000000000000000D /* PADLaunchAgentLoginItemTests.m */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -424,6 +459,9 @@
 				AA0000000000000000000018 /* PADSettingsController.m in Sources */,
 				AA000000000000000000001B /* SettingsViewController.m in Sources */,
 				BB0000000000000000000003 /* PADMenuBarAgent.m in Sources */,
+				D0000000000000000000007 /* PADLaunchAtLogin.m in Sources */,
+				D0000000000000000000008 /* PADLaunchAgentLoginItem.m in Sources */,
+				D0000000000000000000009 /* PADAppServiceLoginItem.m in Sources */,
 				77CAB574221534650092B2B0 /* main.m in Sources */,
 				77CAB57E22153CA40092B2B0 /* AudioDevice.cpp in Sources */,
 				77CAB56C221534640092B2B0 /* AppDelegate.m in Sources */,
@@ -442,6 +480,12 @@
 				BB0000000000000000000008 /* FakeMenuBarShell.m in Sources */,
 				BB0000000000000000000009 /* PADMenuBarAgentTests.m in Sources */,
 				BB000000000000000000000A /* PADBundleConfigurationTests.m in Sources */,
+				D000000000000000000000E /* FakeLaunchAtLoginMechanism.m in Sources */,
+				D000000000000000000000F /* PADLaunchAtLoginTests.m in Sources */,
+				D0000000000000000000010 /* PADLaunchAgentLoginItemTests.m in Sources */,
+				D0000000000000000000011 /* PADLaunchAtLogin.m in Sources */,
+				D0000000000000000000012 /* PADLaunchAgentLoginItem.m in Sources */,
+				D0000000000000000000013 /* PADAppServiceLoginItem.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

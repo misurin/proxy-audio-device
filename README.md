@@ -55,6 +55,10 @@ Run the _Proxy Audio Device Settings_ app to configure your new audio device.
         # macOS >= 14.4
         sudo killall coreaudiod
 
+3. If you enabled "Launch at login" on macOS 10.11–12, remove the legacy LaunchAgent so no orphaned entry remains. On macOS 13 and later the app removes it automatically on first run, and the toggle normally removes it when switched off:
+
+        rm -f ~/Library/LaunchAgents/net.briankendall.Proxy-Audio-Device-Settings.LaunchAtLogin.plist
+
 ### Building
 
 Clone the repo, open the Xcode project and build the driver and the settings application. Then follow the above installation instructions to install it.
