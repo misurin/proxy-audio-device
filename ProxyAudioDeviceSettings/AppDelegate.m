@@ -10,6 +10,11 @@
 
 @implementation AppDelegate
 
+- (void)applicationWillFinishLaunching:(NSNotification *)notification {
+#pragma unused(notification)
+    [self configureActivationPolicy];
+}
+
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
 #pragma unused(notification)
     self.statusItem = [[NSStatusBar systemStatusBar] statusItemWithLength:NSVariableStatusItemLength];
@@ -35,6 +40,15 @@
 
     // An agent has no window to reopen, so a cold launch from Finder or Spotlight is a reopen too.
     [self.agent applicationReopened];
+}
+
+// The spec requires both the bundle flag and the runtime policy. Setting it before the app's UI
+// loads avoids a brief Dock icon; AppKit reports NO when the policy is already accessory.
+- (void)configureActivationPolicy {
+    if ([NSApp activationPolicy] != NSApplicationActivationPolicyAccessory &&
+        ![NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory]) {
+        NSLog(@"Could not set the accessory activation policy; the app may show a Dock icon.");
+    }
 }
 
 - (NSImage *)statusIcon {
