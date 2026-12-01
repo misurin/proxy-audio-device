@@ -1,6 +1,7 @@
 #import "SettingsViewController.h"
 #import "PADSettingsController.h"
 #import "CoreAudioDeviceGateway.h"
+#import "PADLaunchAtLogin.h"
 
 @interface SettingsViewController () <PADSettingsControllerDelegate>
 @property(nonatomic, strong) PADSettingsController *controller;
@@ -13,10 +14,12 @@
 @property(nonatomic, strong) NSButton *userActiveRadio;
 @property(nonatomic, strong) NSButton *alwaysRadio;
 @property(nonatomic, strong) NSButton *hideWhenUnavailableCheckbox;
+@property(nonatomic, strong) NSButton *launchAtLoginCheckbox;
+@property(nonatomic, strong) PADLaunchAtLoginController *launchAtLoginController;
 @end
 
 static const CGFloat kPanelWidth = 470;
-static const CGFloat kPanelHeight = 396;
+static const CGFloat kPanelHeight = 424;
 
 @implementation SettingsViewController
 
@@ -25,6 +28,7 @@ static const CGFloat kPanelHeight = 396;
     if (self) {
         _controller = [[PADSettingsController alloc] initWithGateway:[[CoreAudioDeviceGateway alloc] init]];
         _controller.delegate = self;
+        _launchAtLoginController = [[PADLaunchAtLoginController alloc] initWithMechanism:[[PADLaunchAtLoginService alloc] init]];
         self.preferredContentSize = NSMakeSize(kPanelWidth, kPanelHeight);
     }
     return self;
@@ -35,6 +39,7 @@ static const CGFloat kPanelHeight = 396;
     [self buildControls];
     [self buildEmptyState];
     [self.controller loadSettings];
+    [self.launchAtLoginController load];
     [self updateControls];
 }
 
@@ -43,13 +48,13 @@ static const CGFloat kPanelHeight = 396;
     [self.view addSubview:self.controlsView];
 
     [self addLabelWithTitle:NSLocalizedString(@"Proxy Audio Device", nil)
-                      frame:NSMakeRect(20, 358, 430, 20)
+                      frame:NSMakeRect(20, 386, 430, 20)
                        font:[NSFont boldSystemFontOfSize:13]];
 
     [self addLabelWithTitle:NSLocalizedString(@"Proxy Audio Device name:", nil)
-                      frame:NSMakeRect(20, 322, 150, 16)
+                      frame:NSMakeRect(20, 350, 150, 16)
                        font:[NSFont systemFontOfSize:11]];
-    self.deviceNameField = [[NSTextField alloc] initWithFrame:NSMakeRect(175, 318, 275, 23)];
+    self.deviceNameField = [[NSTextField alloc] initWithFrame:NSMakeRect(175, 346, 275, 23)];
     self.deviceNameField.bezelStyle = NSTextFieldRoundedBezel;
     self.deviceNameField.target = self;
     self.deviceNameField.action = @selector(deviceNameEntered:);
@@ -57,18 +62,18 @@ static const CGFloat kPanelHeight = 396;
     [self.controlsView addSubview:self.deviceNameField];
 
     [self addLabelWithTitle:NSLocalizedString(@"Output Device:", nil)
-                      frame:NSMakeRect(20, 286, 150, 16)
+                      frame:NSMakeRect(20, 314, 150, 16)
                        font:[NSFont systemFontOfSize:11]];
-    self.outputDeviceComboBox = [[NSComboBox alloc] initWithFrame:NSMakeRect(175, 282, 275, 23)];
+    self.outputDeviceComboBox = [[NSComboBox alloc] initWithFrame:NSMakeRect(175, 310, 275, 23)];
     self.outputDeviceComboBox.target = self;
     self.outputDeviceComboBox.action = @selector(outputDeviceSelected:);
     self.outputDeviceComboBox.accessibilityLabel = NSLocalizedString(@"Output Device", nil);
     [self.controlsView addSubview:self.outputDeviceComboBox];
 
     [self addLabelWithTitle:NSLocalizedString(@"Buffer size:", nil)
-                      frame:NSMakeRect(20, 250, 150, 16)
+                      frame:NSMakeRect(20, 278, 150, 16)
                        font:[NSFont systemFontOfSize:11]];
-    self.bufferSizeComboBox = [[NSComboBox alloc] initWithFrame:NSMakeRect(175, 246, 150, 23)];
+    self.bufferSizeComboBox = [[NSComboBox alloc] initWithFrame:NSMakeRect(175, 274, 150, 23)];
     self.bufferSizeComboBox.usesDataSource = NO;
     [self.bufferSizeComboBox addItemsWithObjectValues:@[ @"8", @"16", @"32", @"64", @"128", @"256", @"512", @"1024", @"2048" ]];
     self.bufferSizeComboBox.target = self;
@@ -77,32 +82,32 @@ static const CGFloat kPanelHeight = 396;
     [self.controlsView addSubview:self.bufferSizeComboBox];
 
     [self addLabelWithTitle:NSLocalizedString(@"Active Condition:", nil)
-                      frame:NSMakeRect(20, 216, 430, 16)
+                      frame:NSMakeRect(20, 244, 430, 16)
                        font:[NSFont systemFontOfSize:11]];
     [self addRadioWithTitle:NSLocalizedString(@"When Output Device is active", nil)
-                      frame:NSMakeRect(42, 184, 400, 18)
+                      frame:NSMakeRect(42, 212, 400, 18)
                         tag:PADActiveConditionOutputDeviceActive
                      setter:&_outputDeviceActiveRadio
                      action:@selector(activeConditionSelected:)];
     [self addExplanation:NSLocalizedString(@"Uses the least CPU and battery power, but audio will occasionally get cut off as it starts playing.", nil)
-                   frame:NSMakeRect(62, 157, 388, 28)];
+                   frame:NSMakeRect(62, 185, 388, 28)];
     [self addRadioWithTitle:NSLocalizedString(@"When user is active", nil)
-                      frame:NSMakeRect(42, 127, 400, 18)
+                      frame:NSMakeRect(42, 155, 400, 18)
                         tag:PADActiveConditionUserActive
                      setter:&_userActiveRadio
                      action:@selector(activeConditionSelected:)];
     [self addExplanation:NSLocalizedString(@"Uses more CPU and battery power, but audio can only get cut off if it starts playing while the system is idle.", nil)
-                   frame:NSMakeRect(62, 100, 388, 28)];
+                   frame:NSMakeRect(62, 128, 388, 28)];
     [self addRadioWithTitle:NSLocalizedString(@"Always", nil)
-                      frame:NSMakeRect(42, 70, 400, 18)
+                      frame:NSMakeRect(42, 98, 400, 18)
                         tag:PADActiveConditionAlways
                      setter:&_alwaysRadio
                      action:@selector(activeConditionSelected:)];
     [self addExplanation:NSLocalizedString(@"Uses the most CPU and battery power, and prevents the system from sleeping. But audio will never be cut off.", nil)
-                   frame:NSMakeRect(62, 43, 388, 28)];
+                   frame:NSMakeRect(62, 71, 388, 28)];
 
     self.hideWhenUnavailableCheckbox =
-        [[NSButton alloc] initWithFrame:NSMakeRect(20, 12, 430, 20)];
+        [[NSButton alloc] initWithFrame:NSMakeRect(20, 40, 430, 20)];
     self.hideWhenUnavailableCheckbox.buttonType = NSButtonTypeSwitch;
     self.hideWhenUnavailableCheckbox.title =
         NSLocalizedString(@"Hide Proxy Audio Device when Output Device is unavailable", nil);
@@ -110,6 +115,14 @@ static const CGFloat kPanelHeight = 396;
     self.hideWhenUnavailableCheckbox.action = @selector(hideWhenUnavailableToggled:);
     self.hideWhenUnavailableCheckbox.accessibilityLabel = self.hideWhenUnavailableCheckbox.title;
     [self.controlsView addSubview:self.hideWhenUnavailableCheckbox];
+
+    self.launchAtLoginCheckbox = [[NSButton alloc] initWithFrame:NSMakeRect(20, 12, 430, 20)];
+    self.launchAtLoginCheckbox.buttonType = NSButtonTypeSwitch;
+    self.launchAtLoginCheckbox.title = NSLocalizedString(@"Launch at login", nil);
+    self.launchAtLoginCheckbox.target = self;
+    self.launchAtLoginCheckbox.action = @selector(launchAtLoginToggled:);
+    self.launchAtLoginCheckbox.accessibilityLabel = self.launchAtLoginCheckbox.title;
+    [self.controlsView addSubview:self.launchAtLoginCheckbox];
 }
 
 - (void)buildEmptyState {
@@ -203,6 +216,11 @@ static const CGFloat kPanelHeight = 396;
         state.activeCondition == PADActiveConditionAlways ? NSControlStateValueOn : NSControlStateValueOff;
     self.hideWhenUnavailableCheckbox.state =
         state.hideWhenUnavailable ? NSControlStateValueOn : NSControlStateValueOff;
+    // A login item can be changed externally while the popover is open.
+    [self.launchAtLoginController refresh];
+    self.launchAtLoginCheckbox.state =
+        self.launchAtLoginController.state.enabled ? NSControlStateValueOn : NSControlStateValueOff;
+    self.launchAtLoginCheckbox.toolTip = self.launchAtLoginController.state.errorMessage;
 }
 
 - (void)settingsControllerDidUpdate:(id)controller {
@@ -243,6 +261,12 @@ static const CGFloat kPanelHeight = 396;
 - (IBAction)hideWhenUnavailableToggled:(id)sender {
 #pragma unused(sender)
     [self.controller setHideWhenUnavailable:self.hideWhenUnavailableCheckbox.state == NSControlStateValueOn];
+}
+
+- (IBAction)launchAtLoginToggled:(id)sender {
+#pragma unused(sender)
+    [self.launchAtLoginController setEnabled:self.launchAtLoginCheckbox.state == NSControlStateValueOn];
+    [self updateControls];
 }
 
 @end
