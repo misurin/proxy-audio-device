@@ -6,6 +6,7 @@
 @property(nonatomic, strong) NSStatusItem *statusItem;
 @property(nonatomic, strong) NSPopover *popover;
 @property(nonatomic, strong) PADMenuBarAgent *agent;
+@property(nonatomic) BOOL initialPopoverPresented;
 @end
 
 @implementation AppDelegate
@@ -38,8 +39,57 @@
     // popover is opened for the first time.
     (void)self.popover.contentViewController.view;
 
-    // An agent has no window to reopen, so a cold launch from Finder or Spotlight is a reopen too.
+    // An agent has no window to reopen, so a cold launch presents the popover. The status item's
+    // window is moved into the menu bar shortly after launch; anchoring before that displays the
+    // popover at the bottom of the screen instead of under the icon.
+    [self presentInitialPopover];
+}
+
+// Before AppKit moves the status window into the menu bar its frame is {{0, -24}, {34, 24}};
+// presenting the popover then anchors it at the bottom of the screen.
+- (BOOL)statusWindowIsPositioned:(NSWindow *)window {
+    return window.frame.origin.y > 0;
+}
+
+- (void)presentInitialPopover {
+    NSWindow *statusWindow = self.statusItem.button.window;
+    if ([self statusWindowIsPositioned:statusWindow]) {
+        [self commitInitialPopover];
+        return;
+    }
+    if (statusWindow) {
+        [[NSNotificationCenter defaultCenter] addObserver:self
+                                                 selector:@selector(statusWindowDidMove:)
+                                                     name:NSWindowDidMoveNotification
+                                                   object:statusWindow];
+    }
+    // Last resort for an OS version that never posts the move; without it the cold-launch
+    // popover would never appear.
+    __weak AppDelegate *weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [weakSelf commitInitialPopover];
+    });
+}
+
+- (void)statusWindowDidMove:(NSNotification *)notification {
+    if ([self statusWindowIsPositioned:notification.object]) {
+        [self commitInitialPopover];
+    }
+}
+
+- (void)commitInitialPopover {
+    if (self.initialPopoverPresented) {
+        return;
+    }
+    self.initialPopoverPresented = YES;
+    [[NSNotificationCenter defaultCenter] removeObserver:self
+                                                    name:NSWindowDidMoveNotification
+                                                  object:self.statusItem.button.window];
     [self.agent applicationReopened];
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 // The spec requires both the bundle flag and the runtime policy. Setting it before the app's UI
@@ -80,6 +130,9 @@
 
 - (void)statusItemClicked:(id)sender {
 #pragma unused(sender)
+    // A user action cancels a pending cold-launch presentation so it cannot reopen the popover
+    // after the user has just dismissed it.
+    self.initialPopoverPresented = YES;
     if (NSApp.currentEvent.type == NSEventTypeRightMouseUp) {
         [self.agent statusItemRightClicked];
     } else {
@@ -89,6 +142,7 @@
 
 - (BOOL)applicationShouldHandleReopen:(NSApplication *)sender hasVisibleWindows:(BOOL)flag {
 #pragma unused(sender, flag)
+    self.initialPopoverPresented = YES;
     [self.agent applicationReopened];
     return YES;
 }
