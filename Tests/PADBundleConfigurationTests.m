@@ -13,7 +13,8 @@
     return [NSBundle bundleWithURL:appURL];
 }
 
-- (void)testAppIsAnAccessoryAgentWithNoDockIcon {
+// The runtime activation policy is verified by launching the app, not through a test seam.
+- (void)testAppBundleDeclaresTheAccessoryAgentFlag {
     XCTAssertNotNil(self.appBundle);
     XCTAssertTrue([[self.appBundle objectForInfoDictionaryKey:@"LSUIElement"] boolValue]);
 }
